@@ -164,3 +164,7 @@ GET {{LarpchiveAPI_HostAddress}}/api/select/SelectAllTags_On_Works
 DELETE {{LarpchiveAPI_HostAddress}}/api/select/DeleteTag
 
 ###
+
+GET {{LarpchiveAPI_HostAddress}}/api/select/SelectAllTags
+
+###

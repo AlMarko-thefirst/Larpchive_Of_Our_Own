@@ -25,7 +25,7 @@ namespace ViewModel
             Users u = entity as Users;
             u.Email = reader["Email"].ToString();
             u.Username = reader["Username"].ToString();
-            u.DateOfCreation = DateTime.Parse(reader["DateOfCreation"].ToString());
+            u.DateOfCreation = (DateTime)(reader["DateOfCreation"]);
             u.IsVerified = bool.Parse(reader["IsVerified"].ToString());
             base.CreateModel(entity);
             return u;

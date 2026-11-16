@@ -22,7 +22,7 @@ namespace ApiInterface
         }
         public async Task<AgeRatingList> GetAllAgeRating()
         {
-            return await client.GetFromJsonAsync<AgeRatingList>(uri + "api/select/SelectAllAgeRating");
+            return await client.GetFromJsonAsync<AgeRatingList>(uri + "api/select/SelectAllAgeRatings");
         }
         public async Task<PrivacyList> GetAllPrivacy()
         {
@@ -42,7 +42,7 @@ namespace ApiInterface
         }
         public async Task<UserList> GetAllUsers()
         {
-            return await client.GetFromJsonAsync<UserList>(uri + "api/select/SelectAllTags");
+            return await client.GetFromJsonAsync<UserList>(uri + "api/select/SelectAllUsers");
         }
         public async Task<WorksList> GetAllWorks()
         {
@@ -52,7 +52,7 @@ namespace ApiInterface
         {
             return await client.GetFromJsonAsync<Tags_On_WorksList>(uri + "api/select/SelectAllTags_On_Works");
         }
-        public async Task<AdminList> GetAllAdmin()
+        public async Task<AdminList> GetAllAdmins()
         {
             return await client.GetFromJsonAsync<AdminList>(uri + "api/select/SelectAllAdmin");
         }
@@ -98,9 +98,9 @@ namespace ApiInterface
             return (await client.PostAsJsonAsync<Works>(uri + "api/Select/InsertWork", w)).IsSuccessStatusCode ? 1 : 0;
         }
 
-        public async Task<int> InsertTags_On_Works(Tags_On_Works tow)
+        public async Task<int> InsertTag_On_Works(Tags_On_Works tow)
         {
-            return (await client.PostAsJsonAsync<Tags_On_Works>(uri + "api/Select/InsertTags_On_Work", tow)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.PostAsJsonAsync<Tags_On_Works>(uri + "api/Select/InsertTag_On_Work", tow)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> InsertAdmin(Admin a)
@@ -166,49 +166,50 @@ namespace ApiInterface
 
         public async Task<int> DeleteAgeRating(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteAgeRating" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteAgeRating/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeletePrivacy(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeletePrivacy" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeletePrivacy/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteLanguage(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteLanguages" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteLanguage/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteChapter(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteChapter" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteChapter/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteComment(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteComment" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteComment/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteUser(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteUser" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteUser/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteWork(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteWorks" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteWork/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteTags_On_Works(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteTags_On_Works" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteTags_On_Works/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
 
         public async Task<int> DeleteAdmin(int id)
         {
-            return (await client.DeleteAsync(uri + "api/select/DeleteAdmin" + id)).IsSuccessStatusCode ? 1 : 0;
+            return (await client.DeleteAsync(uri + "api/select/DeleteAdmin/" + id)).IsSuccessStatusCode ? 1 : 0;
         }
         #endregion
     }
 
 }
+// https://xsjln4hv-5047.euw.devtunnels.ms

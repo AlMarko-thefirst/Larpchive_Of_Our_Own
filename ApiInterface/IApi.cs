@@ -18,7 +18,7 @@ namespace ApiInterface
         public Task<UserList> GetAllUsers();
         public Task<WorksList> GetAllWorks();
         public Task<Tags_On_WorksList> GetAllTags_On_Works();
-        public Task<AdminList> GetAllAdmin();
+        public Task<AdminList> GetAllAdmins();
 
         #endregion
         #region                       =-=-=-=-=-=Post=-=-=-=-=-=
@@ -30,7 +30,7 @@ namespace ApiInterface
         public Task<int> InsertComment(Comments c);
         public Task<int> InsertUser(Users u);
         public Task<int> InsertWork(Works w);
-        public Task<int> InsertTags_On_Works(Tags_On_Works t);
+        public Task<int> InsertTag_On_Works(Tags_On_Works t);
         public Task<int> InsertAdmin(Admin a);
 
         #endregion

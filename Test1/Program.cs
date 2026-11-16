@@ -1,6 +1,6 @@
 ﻿using ViewModel;
 using Larpchive_Of_Our_Own;
-//#region
+#region tags
 //Console.WriteLine($"======Select======");
 //TagsDB tags = new TagsDB();
 //TagList Tlist = tags.SelectAll();
@@ -48,9 +48,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{t.Tagname}");
 //}
-//#endregion
+#endregion
 
-//#region
+#region Agerating
 //Console.WriteLine($"======Select======");
 //AgeRatingDB ar = new AgeRatingDB();
 //AgeRatingList ARlist = ar.SelectAll();
@@ -98,9 +98,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{Ar.Age_Rating}");
 //}
-//#endregion
+#endregion
 
-//#region
+#region Privacy
 //Console.WriteLine($"======Select======");
 //PrivacyDB p = new PrivacyDB();
 //PrivacyList Plist = p.SelectAll();
@@ -148,9 +148,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{P.PrivacyLevel}");
 //}
-//#endregion
+#endregion
 
-//#region
+#region Languages
 //Console.WriteLine($"======Select======");
 //LanguagesDB l = new LanguagesDB();
 //LanguageList Llist = l.SelectAll();
@@ -198,9 +198,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{L.LanguageNameInEnglish}");
 //}
-//#endregion
+#endregion
 
-//#region
+#region Chapters
 //Console.WriteLine($"======Select======");
 //ChaptersDB ch = new ChaptersDB();
 //ChapterList CHlist = ch.SelectAll();
@@ -213,7 +213,7 @@ using Larpchive_Of_Our_Own;
 //Task.Delay(2000).Wait();
 
 //Console.WriteLine($"======Insert======");
-//Chapters myCH = new Chapters() { ChapterName = "sMalik", ChapterNum = 2, Notes = "", Story="", Summary="", WorkID=2  };
+//Chapters myCH = new Chapters() { ChapterName = "sMalik", ChapterNum = 2, Notes = "", Story = "", Summary = "", WorkID = 2 };
 //ch.Insert(myCH);
 //int x = ch.SaveChanges();
 //Console.WriteLine($"{x} rows inserted");
@@ -248,9 +248,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{CH.ChapterName}");
 //}
-//#endregion
+#endregion
 
-//#region 
+#region Comments
 //Console.WriteLine($"======Select======");
 //CommentsDB c = new CommentsDB();
 //CommentList Clist = c.SelectAll();
@@ -298,9 +298,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{CH.Comment}");
 //}
-//#endregion
+#endregion
 
-//#region 
+#region Users
 //Console.WriteLine($"======Select======");
 //UsersDB u = new UsersDB();
 //UserList Ulist = u.SelectAll();
@@ -350,7 +350,7 @@ using Larpchive_Of_Our_Own;
 //}
 //#endregion
 
-//#region 
+//#region Works
 //Console.WriteLine($"======Select======");
 //WorksDB w = new();
 //WorksList Wlist = w.SelectAll();
@@ -362,7 +362,7 @@ using Larpchive_Of_Our_Own;
 //Task.Delay(2000).Wait();
 
 //Console.WriteLine($"======Insert======");
-//LanguagesDB l = new LanguagesDB();  
+//LanguagesDB l = new LanguagesDB();
 //LanguageList LList = l.SelectAll();
 //UsersDB u = new UsersDB();
 //UserList UList = u.SelectAll();
@@ -383,8 +383,8 @@ using Larpchive_Of_Our_Own;
 
 //Console.WriteLine($"======Update======");
 //WorksList wList = wdb.SelectAll();
-//Works toupdate = wList.MaxBy(x => x.Id);
-//toupdate.WorkName = "Slomki";
+//Works Wtoupdate = wList.MaxBy(x => x.Id);
+//Wtoupdate.WorkName = "Slomki";
 //wdb.Update(toupdate);
 //int y = wdb.SaveChanges();
 //Console.WriteLine($"{y} rows were updated");
@@ -406,9 +406,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{W.WorkName}");
 //}
-//#endregion
+#endregion
 
-//#region 
+#region Tags_On_Works
 //Console.WriteLine($"======Select======");
 //Tags_On_WorksDB tow = new();
 //Tags_On_WorksList TOWlist = tow.SelectAll();
@@ -460,9 +460,9 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{TOW.WorkTags.Tagname}");
 //}
-//#endregion
+#endregion
 
-//#region 
+#region Admin
 //Console.WriteLine($"======Select======");
 //AdminDB a = new();
 //AdminList Alist = a.SelectAll();
@@ -493,7 +493,7 @@ using Larpchive_Of_Our_Own;
 //Console.WriteLine($"{y} rows were updated");
 
 
-//aList = null; 
+//aList = null;
 //aList = a.SelectAll();
 //Console.WriteLine($"{aList.MaxBy(x => x.Id).Email}, {aList.MaxBy(x => x.Id).Username}, {aList.MaxBy(x => x.Id).DateOfCreation}, {aList.MaxBy(x => x.Id).IsVerified}");
 
@@ -510,4 +510,4 @@ using Larpchive_Of_Our_Own;
 //{
 //    Console.WriteLine($"{A.Email}, {A.Username}, {A.DateOfCreation}, {A.IsVerified}");
 //}
-//#endregion
+#endregion

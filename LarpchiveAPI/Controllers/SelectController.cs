@@ -234,7 +234,7 @@ namespace LarpchiveAPI.Controllers
         }
 
         [HttpPut]
-        public int UpdateWorks([FromBody] Works x)
+        public int UpdateWork([FromBody] Works x)
         {
             WorksDB db = new WorksDB();
             db.Update(x);
@@ -243,7 +243,7 @@ namespace LarpchiveAPI.Controllers
         }
 
         [HttpPut]
-        public int UpdateTags_On_Works([FromBody] Tags_On_Works x)
+        public int UpdateTags_On_Work([FromBody] Tags_On_Works x)
         {
             Tags_On_WorksDB db = new Tags_On_WorksDB();
             db.Update(x);
@@ -269,83 +269,83 @@ namespace LarpchiveAPI.Controllers
             int y = db.SaveChanges();
             return y;
         }
-        [HttpDelete]
-        public int DeleteAgeRating([FromBody] AgeRating x)
+        [HttpDelete("{x}")]
+        public int DeleteAgeRating(int x)
         {
             AgeRatingDB db = new AgeRatingDB();
-            db.Delete(x);
+            db.Delete(new AgeRating { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeletePrivacy([FromBody] Privacy x)
+        [HttpDelete("{x}")]
+        public int DeletePrivacy(int x)
         {
             PrivacyDB db = new PrivacyDB();
-            db.Delete(x);
+            db.Delete(new Privacy { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteLanguage([FromBody] Languages x)
+        [HttpDelete("{x}")]
+        public int DeleteLanguage(int x)
         {
             LanguagesDB db = new LanguagesDB();
-            db.Delete(x);
+            db.Delete(new Languages { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteChapter([FromBody] Chapters x)
+        [HttpDelete("{x}")]
+        public int DeleteChapter(int x)
         {
             ChaptersDB db = new ChaptersDB();
-            db.Delete(x);
+            db.Delete(new Chapters { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteComment([FromBody] Comments x)
+        [HttpDelete("{x}")]
+        public int DeleteComment(int x)
         {
             CommentsDB db = new CommentsDB();
-            db.Delete(x);
+            db.Delete(new Comments { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteUser([FromBody] Users x)
+        [HttpDelete("{x}")]
+        public int DeleteUser(int x)
         {
             UsersDB db = new UsersDB();
-            db.Delete(x);
+            db.Delete(new Users { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteWork([FromBody] Works x)
+        [HttpDelete("{x}")]
+        public int DeleteWork(int x)
         {
             WorksDB db = new WorksDB();
-            db.Delete(x);
+            db.Delete(new Works { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteTags_On_Works([FromBody] Tags_On_Works x)
+        [HttpDelete("{x}")]
+        public int DeleteTags_On_Works(int x)
         {
             Tags_On_WorksDB db = new Tags_On_WorksDB();
-            db.Delete(x);
+            db.Delete(new Tags_On_Works { Id = x });
             int y = db.SaveChanges();
             return y;
         }
 
-        [HttpDelete]
-        public int DeleteAdmin([FromBody] Admin x)
+        [HttpDelete("{x}")]
+        public int DeleteAdmin(int x)
         {
             AdminDB db = new AdminDB();
-            db.Delete(x);
+            db.Delete(new Admin { Id = x });
             int y = db.SaveChanges();
             return y;
         }
