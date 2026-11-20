@@ -255,7 +255,20 @@ namespace LarpchiveAPI.Controllers
         public int UpdateAdmin([FromBody] Admin x)
         {
             AdminDB db = new AdminDB();
-            db.Update(x);
+
+            Admin existingAdmin = db.SelectAll()
+                .FirstOrDefault(a => a.Id == x.Id);
+
+            if (existingAdmin == null)
+                return 0;
+
+            existingAdmin.Username = x.Username;
+            existingAdmin.Email = x.Email;
+            existingAdmin.DateOfCreation = x.DateOfCreation;
+            existingAdmin.IsVerified = x.IsVerified;
+
+            db.Update(existingAdmin);
+
             int y = db.SaveChanges();
             return y;
         }
