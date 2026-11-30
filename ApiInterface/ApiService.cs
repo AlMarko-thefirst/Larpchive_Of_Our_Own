@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Json;
+using System.Runtime.Intrinsics.Arm;
+using System.Security.Cryptography;
 using System.Text;
 using System.Xml.Linq;
 namespace ApiInterface
@@ -14,6 +16,15 @@ namespace ApiInterface
         {
             uri = "http://localhost:5047/";
             client = new HttpClient();
+        }
+
+        public async Task<Users> LoginAttempt(string username, string password)
+        {
+            byte[] passwordBytes = Encoding.UTF8.GetBytes(password);
+            byte[] hashBytes = SHA256.HashData(passwordBytes);
+            string passwordHashBase64 = Convert.ToBase64String(hashBytes);
+
+            return await client.GetFromJsonAsync<Users>(uri + $"api/select/LoginAttempt?username={username}&passwordHashBase64={passwordHashBase64}");
         }
         #region                       =-=-=-=-=-=Get=-=-=-=-=-=
         public async Task<TagList> GetAllTags()

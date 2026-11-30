@@ -8,6 +8,15 @@ namespace LarpchiveAPI.Controllers
     [ApiController]
     public class SelectController : Controller
     {
+        [HttpGet]
+        public Users LoginAttempt(string username, string passwordHashBase64)
+        {
+            UsersDB db = new UsersDB();
+
+            Users u = db.SelectAll().FirstOrDefault(x => (x.Username == username && x.Password == passwordHashBase64));
+            return u;
+        }
+
         #region                       =-=-=-=-=-=Get=-=-=-=-=-=
         [HttpGet]
         public TagList SelectAllTags()

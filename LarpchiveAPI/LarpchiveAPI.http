@@ -172,3 +172,9 @@ GET {{LarpchiveAPI_HostAddress}}/api/select/SelectAllTags
 GET {{LarpchiveAPI_HostAddress}}/weatherforecast
 
 ###
+
+@username=string
+@passwordHashBase64=string
+GET {{LarpchiveAPI_HostAddress}}/api/select/LoginAttempt?username={{username}}&passwordHashBase64={{passwordHashBase64}}
+
+###

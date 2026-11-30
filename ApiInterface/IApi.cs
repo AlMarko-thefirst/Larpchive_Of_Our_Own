@@ -8,6 +8,7 @@ namespace ApiInterface
 {
     public interface IApi
     {
+        public Task<Users> LoginAttempt(string username, string password);
         #region                       =-=-=-=-=-=Get=-=-=-=-=-=
         public Task<TagList> GetAllTags();
         public Task<AgeRatingList> GetAllAgeRating();

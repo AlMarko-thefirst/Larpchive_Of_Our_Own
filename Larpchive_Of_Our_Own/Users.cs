@@ -7,13 +7,14 @@ namespace Larpchive_Of_Our_Own
     public class Users : BaseEntity
     {
         private string email;
-        public string Email { get => email; set => email = value; }
         private string username;
-        public string Username { get => username; set => username = value; }
         private DateTime dateOfCreation;
-        public DateTime DateOfCreation { get => dateOfCreation; set => dateOfCreation = value; }
         private bool isverified;
+        private string password;
         public bool IsVerified { get => isverified; set => isverified = value; }
-
+        public string Email { get => email; set => email = value; }
+        public DateTime DateOfCreation { get => dateOfCreation; set => dateOfCreation = value; }
+        public string Username { get => username; set => username = value; }
+        public string Password { get => password; set => password = value; }
     }
 }
